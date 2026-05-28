@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:triplea-studio.com)",
+      "PowerShell(Get-ChildItem -Recurse -File | Where-Object { $_.FullName -notmatch 'node_modules|\\\\.next|out' } | Select-Object @{N='Path';E={$_.FullName.Replace\\(\\(Get-Location\\).Path + '\\\\',''\\)}}, Length | Sort-Object Path | Format-Table -AutoSize)",
+      "PowerShell(npm install)",
+      "PowerShell(npm run build)",
+      "PowerShell(npm run dev)",
+      "WebSearch",
+      "PowerShell(\"=== bha41ikkl output ===\")",
+      "PowerShell(\"=== projects dir ===\")",
+      "PowerShell(\"hello\")",
+      "PowerShell(\"=== bxtokeeou output ===\")",
+      "PowerShell(\"---\")",
+      "PowerShell(Get-ChildItem .\\\\public\\\\img\\\\projects | Select-Object Name, @{N='KB';E={[math]::Round\\($_.Length/1KB,1\\)}} | Sort-Object Name | Format-Table -AutoSize)",
+      "PowerShell(winget install --id Git.Git -e --silent --accept-source-agreements --accept-package-agreements 2>&1)"
+    ]
+  }
+}
