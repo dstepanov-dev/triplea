@@ -75,8 +75,8 @@ export const SERVICES = [
       'Visual & UI enhancements',
       'Community-driven iterations',
     ],
-    cta: 'Start a project',
-    href: '#contact',
+    cta: 'See live titles',
+    href: '#portfolio',
   },
 ] as const;
 
@@ -167,8 +167,8 @@ export const PROCESS = [
     title: 'Launch & Post-Release Support',
     description:
       'Updates, bug fixes, content expansions, and live operations management — the launch is just the beginning.',
-    cta: 'Start a project',
-    href: '#contact',
+    cta: 'Post-launch FAQ',
+    href: '#faq',
   },
 ] as const;
 

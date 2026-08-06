@@ -40,7 +40,8 @@
       "Bash(NODE_PATH=\"C:/Users/Kevuru/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node foot.js)",
       "Bash(netstat -ano)",
       "Bash(taskkill //F //PID 12960)",
-      "Bash(git checkout *)"
+      "Bash(git checkout *)",
+      "Bash(node -e *)"
     ]
   }
 }
