@@ -4,10 +4,7 @@ import { motion } from 'framer-motion';
 import AmbientGlows from './ui/AmbientGlows';
 import GridOverlay from './ui/GridOverlay';
 import Crosshair from './ui/Crosshair';
-
-type HeroProps = {
-  onContactClick: () => void;
-};
+import { CONTACT_ANCHOR } from '@/lib/data';
 
 const container = {
   hidden: { opacity: 0 },
@@ -19,7 +16,7 @@ const item = {
   show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const } },
 };
 
-export default function Hero({ onContactClick }: HeroProps) {
+export default function Hero() {
   return (
     <section
       id="top"
@@ -70,10 +67,10 @@ export default function Hero({ onContactClick }: HeroProps) {
         </motion.p>
 
         <motion.div variants={item} className="mt-8 sm:mt-10 flex flex-col xs:flex-row gap-3 items-center w-full xs:w-auto">
-          <button onClick={onContactClick} className="btn-primary w-full xs:w-auto justify-center">
-            <span>Start a Project</span>
+          <a href={CONTACT_ANCHOR} className="btn-primary w-full xs:w-auto justify-center">
+            <span>Start AAA Games</span>
             <ArrowIcon />
-          </button>
+          </a>
           <a href="#services" className="btn-accent w-full xs:w-auto justify-center">
             Explore Services
           </a>

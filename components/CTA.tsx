@@ -9,7 +9,7 @@ type CTAProps = {
 
 export default function CTA({ onContactClick }: CTAProps) {
   return (
-    <section className="section">
+    <section id="contact" className="section">
       <div className="container-tight">
         <Reveal>
           <div className="relative glass-strong rounded-2xl sm:rounded-[2rem] overflow-hidden p-7 sm:p-10 md:p-16 text-center">

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './ui/Logo';
-import { NAV_LINKS } from '@/lib/data';
+import { CONTACT_ANCHOR, NAV_LINKS } from '@/lib/data';
 
 type HeaderProps = {
   onContactClick: () => void;
@@ -20,6 +20,21 @@ export default function Header({ onContactClick }: HeaderProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock page scroll and allow Esc while the mobile menu is open
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [mobileOpen]);
+
   return (
     <motion.header
       initial={{ y: -30, opacity: 0 }}
@@ -33,13 +48,15 @@ export default function Header({ onContactClick }: HeaderProps) {
       <div className="container-tight px-3 sm:px-6 md:px-10">
         <div
           className={[
-            'rounded-2xl flex items-center justify-between transition-all duration-500',
+            'relative z-10 rounded-2xl flex items-center justify-between transition-all duration-500',
             scrolled
               ? 'header-solid px-3 sm:px-4 py-2 sm:py-2.5'
               : 'glass px-3 sm:px-5 py-2.5 sm:py-3',
           ].join(' ')}
         >
-          <Logo />
+          <a href="#top" aria-label="Triple A Studio — back to top">
+            <Logo />
+          </a>
 
           <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
@@ -55,14 +72,13 @@ export default function Header({ onContactClick }: HeaderProps) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onContactClick}
+            <a
+              href={CONTACT_ANCHOR}
               className="btn-primary !py-2 !px-4 hidden xs:inline-flex"
             >
               <span>Contact Us</span>
               <ArrowIcon />
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
@@ -77,34 +93,96 @@ export default function Header({ onContactClick }: HeaderProps) {
 
         <AnimatePresence>
           {mobileOpen && (
-            <motion.nav
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="lg:hidden mt-2 header-solid rounded-2xl p-3 flex flex-col"
-            >
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="px-4 py-2.5 text-sm font-medium text-ink-muted hover:text-ink rounded-lg hover:bg-white/5"
-                >
-                  {link.label}
-                </a>
-              ))}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onContactClick();
-                }}
-                className="btn-primary mt-2 justify-center xs:hidden"
+            <>
+              <motion.div
+                key="menu-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                onClick={() => setMobileOpen(false)}
+                className="lg:hidden fixed inset-0 z-0 bg-base-950/70 backdrop-blur-sm"
+                aria-hidden
+              />
+
+              <motion.nav
+                key="menu-panel"
+                initial={{ opacity: 0, y: -12, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                className="lg:hidden relative z-10 mt-2 header-solid rounded-2xl overflow-hidden max-h-[calc(100vh-6.5rem)] overflow-y-auto"
+                aria-label="Mobile navigation"
               >
-                Contact Us
-              </button>
-            </motion.nav>
+                {/* Champagne hairline along the top edge */}
+                <span
+                  aria-hidden
+                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal-champagne/60 to-transparent"
+                />
+
+                <div className="flex items-center justify-between px-5 pt-4 pb-3">
+                  <span className="font-display text-[10px] uppercase tracking-widest-2 text-ink-dim">
+                    Navigation
+                  </span>
+                  <span className="h-px flex-1 mx-3 bg-white/[0.07]" />
+                  <span className="font-display text-[10px] tracking-widest-2 text-ink-dim">
+                    {String(NAV_LINKS.length).padStart(2, '0')}
+                  </span>
+                </div>
+
+                <ul className="px-2.5 pb-2">
+                  {NAV_LINKS.map((link, i) => (
+                    <motion.li
+                      key={link.href}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.05 + i * 0.045, duration: 0.3 }}
+                    >
+                      <a
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="group relative flex items-center gap-3.5 rounded-xl px-3.5 py-3.5 text-ink-muted hover:text-ink hover:bg-white/[0.05] transition-colors"
+                      >
+                        {/* Accent bar that grows in on press/hover */}
+                        <span
+                          aria-hidden
+                          className="absolute left-0 top-1/2 -translate-y-1/2 h-0 w-[2px] rounded-full bg-brand-gradient transition-all duration-300 group-hover:h-7"
+                        />
+                        <span className="font-display text-[10px] tracking-widest-2 text-ink-dim group-hover:text-champagne w-6 flex-none">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="font-display text-base font-semibold tracking-wider-2 flex-1">
+                          {link.label}
+                        </span>
+                        <ChevronIcon />
+                      </a>
+                    </motion.li>
+                  ))}
+                </ul>
+
+                <div className="px-3.5 pb-4 pt-1">
+                  <span aria-hidden className="block h-px bg-white/[0.07] mb-4" />
+                  <a
+                    href={CONTACT_ANCHOR}
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-primary w-full justify-center"
+                  >
+                    <span>Contact Us</span>
+                    <ArrowIcon />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onContactClick();
+                    }}
+                    className="btn-ghost w-full justify-center mt-2.5"
+                  >
+                    Request a Quote
+                  </button>
+                </div>
+              </motion.nav>
+            </>
           )}
         </AnimatePresence>
       </div>
@@ -116,6 +194,21 @@ function ArrowIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
       <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden
+      className="flex-none text-ink-dim group-hover:text-metal-champagne transition-all duration-300 group-hover:translate-x-0.5"
+    >
+      <path d="M5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

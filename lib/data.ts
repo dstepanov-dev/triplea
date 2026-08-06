@@ -7,6 +7,23 @@ export const NAV_LINKS = [
   { label: 'FAQ', href: '#faq' },
 ] as const;
 
+/** Anchor of the contact block at the bottom of the page. */
+export const CONTACT_ANCHOR = '#contact';
+
+/** Full sitemap for the footer — one anchor per section on the page. */
+export const FOOTER_LINKS = [
+  { label: 'What is AAA', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Platforms We Cover', href: '#platforms' },
+  { label: 'Game Engines & Technologies', href: '#engines' },
+  { label: 'Development Process', href: '#process' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Genres & Industries', href: '#genres' },
+  { label: 'Meet the Team', href: '#team' },
+  { label: 'Client Reviews', href: '#reviews' },
+  { label: 'FAQ', href: '#faq' },
+] as const;
+
 export const SERVICES = [
   {
     title: 'Full-Cycle AAA Game Development',
@@ -19,6 +36,8 @@ export const SERVICES = [
       'Engine integration, optimization & QA',
       'Certification and release preparation',
     ],
+    cta: 'See the pipeline',
+    href: '#process',
   },
   {
     title: 'AAA Co-Development & Outsourcing',
@@ -30,6 +49,8 @@ export const SERVICES = [
       'Pipeline & toolchain integration',
       'Milestone-driven delivery',
     ],
+    cta: 'Meet the team',
+    href: '#team',
   },
   {
     title: 'AAA Game Production Support',
@@ -41,6 +62,8 @@ export const SERVICES = [
       'Performance & memory optimization',
       'Tools & pipeline engineering',
     ],
+    cta: 'Engines & tech',
+    href: '#engines',
   },
   {
     title: 'Live Operations & Post-Launch Support',
@@ -52,6 +75,8 @@ export const SERVICES = [
       'Visual & UI enhancements',
       'Community-driven iterations',
     ],
+    cta: 'Start a project',
+    href: '#contact',
   },
 ] as const;
 
@@ -110,30 +135,40 @@ export const PROCESS = [
     title: 'Pre-Production & Concept',
     description:
       "We define your game's vision and set a solid foundation for AAA development — direction, scope, and feasibility.",
+    cta: 'What AAA means',
+    href: '#about',
   },
   {
     step: '02',
     title: 'Production & Asset Creation',
     description:
       'Artists, animators, and technical designers bring concepts to life with engine-ready precision.',
+    cta: 'See the work',
+    href: '#portfolio',
   },
   {
     step: '03',
     title: 'Gameplay Programming & Systems',
     description:
       'Core mechanics, AI behavior, physics systems, and the gameplay loops that define your AAA title.',
+    cta: 'Engines we use',
+    href: '#engines',
   },
   {
     step: '04',
     title: 'Testing, Optimization & Certification',
     description:
       'Rigorous cross-platform QA to identify bugs, balance gameplay, and meet certification standards.',
+    cta: 'Platforms we cover',
+    href: '#platforms',
   },
   {
     step: '05',
     title: 'Launch & Post-Release Support',
     description:
       'Updates, bug fixes, content expansions, and live operations management — the launch is just the beginning.',
+    cta: 'Start a project',
+    href: '#contact',
   },
 ] as const;
 
@@ -253,8 +288,7 @@ export const FAQ = [
 ] as const;
 
 export const SOCIAL = [
-  { name: 'LinkedIn', href: 'https://www.linkedin.com/' },
-  { name: 'X / Twitter', href: 'https://x.com/' },
-  { name: 'Instagram', href: 'https://www.instagram.com/' },
   { name: 'Facebook', href: 'https://www.facebook.com/' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/' },
 ] as const;

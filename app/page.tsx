@@ -27,8 +27,8 @@ export default function HomePage() {
   return (
     <>
       <Header onContactClick={openContact} />
-      <main id="top" className="relative">
-        <Hero onContactClick={openContact} />
+      <main className="relative">
+        <Hero />
         <About />
         <Services />
         <Partners />

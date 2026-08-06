@@ -52,7 +52,7 @@ const TITLE_IMG: Record<string, string> = {
 
 export default function Platforms() {
   return (
-    <section className="section">
+    <section id="platforms" className="section">
       <AmbientGlows variant="soft" />
       <div className="container-tight relative">
         <SectionHeading

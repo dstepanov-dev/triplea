@@ -1,17 +1,16 @@
 'use client';
 
 import Logo from './ui/Logo';
-import { NAV_LINKS, SOCIAL } from '@/lib/data';
+import { FOOTER_LINKS, SOCIAL } from '@/lib/data';
+
+const SOCIAL_ICON: Record<string, string> = {
+  'Facebook': '/img/Facebook_icon.svg',
+  'LinkedIn': '/img/linkedin-svgrepo-com.svg',
+  'Instagram': '/img/Instagram_logo.svg',
+};
 
 type FooterProps = {
   onContactClick: () => void;
-};
-
-const SOCIAL_ICON: Record<string, string> = {
-  'LinkedIn': '/img/linkedin-svgrepo-com.svg',
-  'X / Twitter': '/img/Twitter-X.svg',
-  'Instagram': '/img/Instagram_logo.svg',
-  'Facebook': '/img/Facebook_icon.svg',
 };
 
 export default function Footer({ onContactClick }: FooterProps) {
@@ -35,9 +34,11 @@ export default function Footer({ onContactClick }: FooterProps) {
             <div className="font-display text-[10px] uppercase tracking-widest-2 text-ink-dim">
               Sitemap
             </div>
-            <ul className="mt-4 sm:mt-5 grid grid-cols-2 gap-y-2.5 gap-x-4">
-              {NAV_LINKS.map((l) => (
-                <li key={l.href}>
+            {/* CSS columns rather than a grid: a wrapping label (e.g. "Game Engines &
+                Technologies") must not stretch the row height of its neighbour. */}
+            <ul className="mt-4 sm:mt-5 columns-2 gap-x-4 space-y-2.5">
+              {FOOTER_LINKS.map((l) => (
+                <li key={l.href} className="break-inside-avoid">
                   <a href={l.href} className="text-sm text-ink-muted hover:text-ink transition-colors">
                     {l.label}
                   </a>
@@ -46,11 +47,12 @@ export default function Footer({ onContactClick }: FooterProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          {/* Socials are centered on mobile and tablet, left-aligned from xl up */}
+          <div className="lg:col-span-3 text-center xl:text-left">
             <div className="font-display text-[10px] uppercase tracking-widest-2 text-ink-dim">
               Follow
             </div>
-            <ul className="mt-4 sm:mt-5 flex flex-wrap gap-2.5 sm:gap-3">
+            <ul className="mt-4 sm:mt-5 flex flex-nowrap items-center justify-center xl:justify-start gap-3 sm:gap-3.5">
               {SOCIAL.map((s) => (
                 <li key={s.name}>
                   <a
@@ -61,10 +63,13 @@ export default function Footer({ onContactClick }: FooterProps) {
                     title={s.name}
                     className="group inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/[0.04] border border-white/10 hover:border-metal-champagne/40 hover:bg-metal/20 transition-all duration-300"
                   >
+                    {/* These are full-colour brand marks whose glyph is white on a solid
+                        shape — flattening them to one colour erases the glyph, so desaturate
+                        instead and restore the brand colour on hover. */}
                     <img
                       src={SOCIAL_ICON[s.name]}
                       alt=""
-                      className="h-[18px] w-[18px] sm:h-5 sm:w-5 [filter:brightness(0)_invert(0.7)] group-hover:[filter:brightness(0)_invert(0.92)] transition-all"
+                      className="h-[18px] w-[18px] sm:h-5 sm:w-5 [filter:grayscale(1)_brightness(1.35)_opacity(0.85)] group-hover:[filter:grayscale(0)_brightness(1.05)_opacity(1)] transition-all duration-300"
                       loading="lazy"
                       draggable={false}
                     />
@@ -72,7 +77,7 @@ export default function Footer({ onContactClick }: FooterProps) {
                 </li>
               ))}
             </ul>
-            <div className="mt-4 sm:mt-5 text-xs text-ink-muted leading-relaxed max-w-xs">
+            <div className="mt-4 sm:mt-5 text-xs text-ink-muted leading-relaxed max-w-xs mx-auto xl:mx-0">
               Follow us across platforms for project drops, behind-the-scenes, and studio updates.
             </div>
           </div>

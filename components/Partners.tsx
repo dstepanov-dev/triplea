@@ -14,7 +14,7 @@ const PARTNER_LOGOS: Record<string, string> = {
 
 export default function Partners() {
   return (
-    <section className="section !py-16 sm:!py-20">
+    <section id="partners" className="section !py-16 sm:!py-20">
       <div className="container-tight">
         <SectionHeading
           eyebrow="Trusted by"

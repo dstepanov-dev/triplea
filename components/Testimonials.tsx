@@ -30,7 +30,7 @@ function Stars({ rating }: { rating: string }) {
 
 export default function Testimonials() {
   return (
-    <section className="section">
+    <section id="reviews" className="section">
       <div className="container-tight relative">
         <SectionHeading
           eyebrow="Client Reviews"

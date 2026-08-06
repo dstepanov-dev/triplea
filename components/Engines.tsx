@@ -12,7 +12,7 @@ const ENGINE_IMG: Record<string, string> = {
 
 export default function Engines() {
   return (
-    <section className="section">
+    <section id="engines" className="section">
       <div className="container-tight relative">
         <SectionHeading
           eyebrow="Tech Stack"

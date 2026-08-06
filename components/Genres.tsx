@@ -6,7 +6,7 @@ import { GENRES } from '@/lib/data';
 
 export default function Genres() {
   return (
-    <section className="section">
+    <section id="genres" className="section">
       <div className="container-tight relative">
         <SectionHeading
           eyebrow="Genres & Industries"

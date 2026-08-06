@@ -24,6 +24,22 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Anchor targets must clear the fixed header when jumped to. */
+section[id] {
+  scroll-margin-top: 88px;
+}
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 104px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 html, body {
   background-color: var(--bg);
   color: var(--ink);
@@ -187,6 +203,35 @@ html, body {
       0 12px 32px -8px rgba(101, 95, 84, 0.7),
       inset 0 1px 0 0 rgba(201, 184, 148, 0.28);
     transform: translateY(-1px);
+  }
+
+  /* Inline anchor CTA used inside cards (service tiles, process steps) */
+  .btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #D8CFB8;
+    background: rgba(101, 95, 84, 0.16);
+    border: 1px solid rgba(201, 184, 148, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .btn-link:hover {
+    color: #F0EADC;
+    background: rgba(101, 95, 84, 0.32);
+    border-color: rgba(201, 184, 148, 0.45);
+  }
+  .btn-link svg {
+    transition: transform 0.3s ease;
+  }
+  .btn-link:hover svg {
+    transform: translateX(2px);
   }
 
   .text-champagne {

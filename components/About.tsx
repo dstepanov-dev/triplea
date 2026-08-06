@@ -55,25 +55,47 @@ export default function About() {
           <Reveal className="lg:col-span-3" delay={0.15}>
             {/* Mobile: stacked cards. md+: traditional table */}
             <div className="glass rounded-2xl sm:rounded-3xl p-1 overflow-hidden">
-              {/* MOBILE / TABLET — stacked card view */}
-              <div className="md:hidden rounded-[14px] sm:rounded-[22px] bg-base-900/40 overflow-hidden divide-y divide-white/[0.06]">
-                {COMPARE.map((row) => (
-                  <div key={row.f} className="px-4 sm:px-5 py-4">
-                    <div className="font-display text-[10px] uppercase tracking-widest-2 text-ink-dim">
-                      {row.f}
-                    </div>
-                    <div className="mt-2.5 grid grid-cols-2 gap-3 text-sm">
-                      <div>
-                        <div className="font-display text-[9px] uppercase tracking-widest-2 text-champagne mb-1">AAA</div>
-                        <div className="text-ink leading-snug">{row.aaa}</div>
+              {/* MOBILE / SMALL TABLET — stacked card view.
+                  AAA and Indie are stacked vertically rather than side by side so
+                  the longer values stay readable down to ~360px (Samsung). */}
+              <div className="md:hidden rounded-[14px] sm:rounded-[22px] bg-base-900/40 overflow-hidden">
+                <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-white/[0.06]">
+                  <span className="font-display text-[10px] uppercase tracking-widest-2 text-ink-dim">
+                    AAA vs Indie
+                  </span>
+                  <span className="chip-metal">Comparison</span>
+                </div>
+
+                <div className="divide-y divide-white/[0.06]">
+                  {COMPARE.map((row, idx) => (
+                    <div key={row.f} className="px-4 sm:px-5 py-4">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-display text-[10px] tracking-widest-2 text-ink-dim">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span className="font-display text-[11px] uppercase tracking-widest-2 text-ink">
+                          {row.f}
+                        </span>
+                        <span aria-hidden className="h-px flex-1 bg-white/[0.07]" />
                       </div>
-                      <div>
-                        <div className="font-display text-[9px] uppercase tracking-widest-2 text-ink-dim mb-1">Indie</div>
-                        <div className="text-ink-muted leading-snug">{row.indie}</div>
+
+                      <div className="mt-3 space-y-2">
+                        <div className="flex items-start gap-3 rounded-xl border border-metal-champagne/20 bg-metal/[0.18] px-3 py-2.5">
+                          <span className="font-display text-[9px] uppercase tracking-widest-2 text-champagne mt-0.5 w-9 flex-none">
+                            AAA
+                          </span>
+                          <span className="flex-1 text-[13px] text-ink leading-snug">{row.aaa}</span>
+                        </div>
+                        <div className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2.5">
+                          <span className="font-display text-[9px] uppercase tracking-widest-2 text-ink-dim mt-0.5 w-9 flex-none">
+                            Indie
+                          </span>
+                          <span className="flex-1 text-[13px] text-ink-muted leading-snug">{row.indie}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
 
               {/* DESKTOP — table view */}
