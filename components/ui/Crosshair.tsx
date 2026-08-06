@@ -3,7 +3,7 @@ export default function Crosshair({ className = '' }: { className?: string }) {
     <svg
       aria-hidden
       viewBox="0 0 32 32"
-      className={`text-white/30 ${className}`}
+      className={`pointer-events-none text-white/30 ${className}`}
       fill="none"
     >
       <circle cx="16" cy="16" r="6" stroke="currentColor" strokeWidth="0.6" />

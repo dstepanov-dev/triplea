@@ -41,7 +41,14 @@
       "Bash(netstat -ano)",
       "Bash(taskkill //F //PID 12960)",
       "Bash(git checkout *)",
-      "Bash(node -e *)"
+      "Bash(node -e *)",
+      "Bash(grep -vE \"<svg|</|aria-hidden>$\")",
+      "Bash(sed -i -e 's|<div aria-hidden className=\"absolute inset-0 bg-gradient-to-b from-base-900/25|<div aria-hidden className=\"pointer-events-none absolute inset-0 bg-gradient-to-b from-base-900/25|' -e 's|<div aria-hidden className=\"absolute inset-0 bg-gradient-to-tr from-metal/30|<div aria-hidden className=\"pointer-events-none absolute inset-0 bg-gradient-to-tr from-metal/30|' -e 's|<div aria-hidden className=\"absolute inset-0 bg-tech-grid opacity-12|<div aria-hidden className=\"pointer-events-none absolute inset-0 bg-tech-grid opacity-12|' components/Portfolio.tsx)",
+      "Bash(sed -i 's|<span aria-hidden className=\"absolute inset-0 bg-gradient-to-tr from-base-900/40|<span aria-hidden className=\"pointer-events-none absolute inset-0 bg-gradient-to-tr from-base-900/40|' components/Platforms.tsx)",
+      "Bash(sed -i 's|<div aria-hidden className=\"absolute inset-x-0 top-0 h-px bg-gradient-to-r|<div aria-hidden className=\"pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r|' components/Footer.tsx)",
+      "Bash(sed -i 's|<div aria-hidden className=\"hidden sm:block absolute|<div aria-hidden className=\"pointer-events-none hidden sm:block absolute|g' components/Hero.tsx)",
+      "Bash(NODE_PATH=\"C:/Users/Kevuru/AppData/Local/npm-cache/_npx/e41f203b7505f1fb/node_modules\" node click.js)",
+      "Bash(git diff *)"
     ]
   }
 }

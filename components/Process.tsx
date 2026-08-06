@@ -23,7 +23,7 @@ export default function Process() {
           {/* Vertical line */}
           <div
             aria-hidden
-            className="absolute left-3 sm:left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-metal-champagne/30 to-transparent md:-translate-x-1/2"
+            className="pointer-events-none absolute left-3 sm:left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-metal-champagne/30 to-transparent md:-translate-x-1/2"
           />
 
           <div className="space-y-8 sm:space-y-10 md:space-y-16">
@@ -39,7 +39,7 @@ export default function Process() {
                     {/* Node */}
                     <div
                       aria-hidden
-                      className="absolute left-3 sm:left-4 md:left-1/2 top-2 sm:top-3 -translate-x-1/2 h-3 w-3 rounded-full bg-brand-gradient shadow-glow ring-4 ring-base-900"
+                      className="pointer-events-none absolute left-3 sm:left-4 md:left-1/2 top-2 sm:top-3 -translate-x-1/2 h-3 w-3 rounded-full bg-brand-gradient shadow-glow ring-4 ring-base-900"
                     />
 
                     <div className={`md:px-4 lg:px-6 ${isRight ? 'md:text-left' : 'md:text-right'}`}>

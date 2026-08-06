@@ -16,7 +16,7 @@ type FooterProps = {
 export default function Footer({ onContactClick }: FooterProps) {
   return (
     <footer className="relative pt-14 sm:pt-20 pb-8 sm:pb-10 px-4 sm:px-6 md:px-10 border-t border-white/5">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal-champagne/40 to-transparent" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal-champagne/40 to-transparent" />
 
       <div className="container-tight">
         <div className="grid lg:grid-cols-12 gap-8 sm:gap-10">

@@ -26,7 +26,7 @@ export default function Services() {
               <article className="group relative glass rounded-2xl sm:rounded-3xl p-6 sm:p-7 md:p-8 h-full flex flex-col overflow-hidden transition-all duration-500 hover:translate-y-[-2px] hover:shadow-glass-lg">
                 <div
                   aria-hidden
-                  className="absolute -inset-px rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                  className="pointer-events-none absolute -inset-px rounded-2xl sm:rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                   style={{
                     background:
                       'linear-gradient(135deg, rgba(229,214,176,0.22), rgba(201,184,148,0.15), rgba(101,95,84,0.28))',
@@ -39,7 +39,7 @@ export default function Services() {
                 />
                 <div
                   aria-hidden
-                  className="absolute -top-32 -right-20 h-64 w-64 rounded-full bg-brand-purple/12 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
+                  className="pointer-events-none absolute -top-32 -right-20 h-64 w-64 rounded-full bg-brand-purple/12 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
                 />
 
                 <div className="flex items-center justify-between">

@@ -100,7 +100,7 @@ export default function Platforms() {
                               draggable={false}
                             />
                           )}
-                          <span aria-hidden className="absolute inset-0 bg-gradient-to-tr from-base-900/40 via-transparent to-transparent" />
+                          <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-base-900/40 via-transparent to-transparent" />
                         </span>
                         <span className="text-xs sm:text-sm text-ink leading-tight">{t}</span>
                       </li>

@@ -30,8 +30,8 @@ export default function Hero() {
       <Crosshair className="hidden xs:block absolute right-4 sm:right-8 bottom-20 sm:bottom-24 h-5 w-5 sm:h-6 sm:w-6 md:h-8 md:w-8" />
 
       {/* Decorative tech lines */}
-      <div aria-hidden className="hidden sm:block absolute left-0 top-1/2 h-px w-24 md:w-40 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-      <div aria-hidden className="hidden sm:block absolute right-0 top-1/3 h-px w-24 md:w-40 bg-gradient-to-l from-transparent via-white/20 to-transparent" />
+      <div aria-hidden className="pointer-events-none hidden sm:block absolute left-0 top-1/2 h-px w-24 md:w-40 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div aria-hidden className="pointer-events-none hidden sm:block absolute right-0 top-1/3 h-px w-24 md:w-40 bg-gradient-to-l from-transparent via-white/20 to-transparent" />
 
       <motion.div
         variants={container}

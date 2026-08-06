@@ -117,7 +117,7 @@ export default function Header({ onContactClick }: HeaderProps) {
                 {/* Champagne hairline along the top edge */}
                 <span
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal-champagne/60 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-metal-champagne/60 to-transparent"
                 />
 
                 <div className="flex items-center justify-between px-5 pt-4 pb-3">
@@ -146,7 +146,7 @@ export default function Header({ onContactClick }: HeaderProps) {
                         {/* Accent bar that grows in on press/hover */}
                         <span
                           aria-hidden
-                          className="absolute left-0 top-1/2 -translate-y-1/2 h-0 w-[2px] rounded-full bg-brand-gradient transition-all duration-300 group-hover:h-7"
+                          className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 h-0 w-[2px] rounded-full bg-brand-gradient transition-all duration-300 group-hover:h-7"
                         />
                         <span className="font-display text-[10px] tracking-widest-2 text-ink-dim group-hover:text-champagne w-6 flex-none">
                           {String(i + 1).padStart(2, '0')}

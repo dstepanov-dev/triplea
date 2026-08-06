@@ -60,9 +60,9 @@ export default function Portfolio() {
                       />
                     )}
                     {/* Sophisticated multi-layer overlay */}
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-base-900/25 via-base-900/30 to-base-900/85" />
-                    <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-metal/30 via-transparent to-metal-champagne/8 mix-blend-overlay" />
-                    <div aria-hidden className="absolute inset-0 bg-tech-grid opacity-12 mix-blend-overlay" />
+                    <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-base-900/25 via-base-900/30 to-base-900/85" />
+                    <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-metal/30 via-transparent to-metal-champagne/8 mix-blend-overlay" />
+                    <div aria-hidden className="pointer-events-none absolute inset-0 bg-tech-grid opacity-12 mix-blend-overlay" />
 
                     {/* Corner frame */}
                     <span className="absolute top-3 left-3 h-3.5 w-3.5 border-l border-t border-metal-champagne/50" />
