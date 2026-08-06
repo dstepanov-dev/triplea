@@ -54,9 +54,7 @@ export default function Header({ onContactClick }: HeaderProps) {
               : 'glass px-3 sm:px-5 py-2.5 sm:py-3',
           ].join(' ')}
         >
-          <a href="#top" aria-label="Triple A Studio — back to top">
-            <Logo />
-          </a>
+          <Logo />
 
           <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
@@ -213,23 +211,36 @@ function ChevronIcon() {
   );
 }
 
+/**
+ * Square viewBox so the glyph's optical centre is the button's centre.
+ * The outer bars translate onto the middle axis *before* rotating (CSS applies
+ * the right-most function first), so the X crosses exactly at 9,9.
+ */
 function BurgerIcon({ open }: { open: boolean }) {
+  const bar = {
+    stroke: 'currentColor',
+    strokeWidth: 1.6,
+    strokeLinecap: 'round' as const,
+    style: {
+      transformOrigin: '9px 9px',
+      transformBox: 'view-box' as const,
+      transition: 'transform 0.3s ease, opacity 0.2s ease',
+    },
+  };
   return (
-    <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden>
-      <line x1="1" y1="1" x2="17" y2="1" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={{
-        transform: open ? 'rotate(45deg) translate(3px, 3px)' : 'none',
-        transformOrigin: 'center',
-        transition: 'transform 0.3s ease',
-      }} />
-      <line x1="1" y1="7" x2="17" y2="7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={{
-        opacity: open ? 0 : 1,
-        transition: 'opacity 0.2s ease',
-      }} />
-      <line x1="1" y1="13" x2="17" y2="13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" style={{
-        transform: open ? 'rotate(-45deg) translate(3px, -3px)' : 'none',
-        transformOrigin: 'center',
-        transition: 'transform 0.3s ease',
-      }} />
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden className="block">
+      <line
+        x1="2" y1="5" x2="16" y2="5" {...bar}
+        style={{ ...bar.style, transform: open ? 'rotate(45deg) translateY(4px)' : 'none' }}
+      />
+      <line
+        x1="2" y1="9" x2="16" y2="9" {...bar}
+        style={{ ...bar.style, opacity: open ? 0 : 1 }}
+      />
+      <line
+        x1="2" y1="13" x2="16" y2="13" {...bar}
+        style={{ ...bar.style, transform: open ? 'rotate(-45deg) translateY(-4px)' : 'none' }}
+      />
     </svg>
   );
 }

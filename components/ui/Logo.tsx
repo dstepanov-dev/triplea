@@ -5,7 +5,7 @@ type LogoProps = {
 export default function Logo({ className = '' }: LogoProps) {
   return (
     <a
-      href="#top"
+      href="/"
       className={`group inline-flex items-center gap-3 ${className}`}
       aria-label="Triple A Studio — home"
     >

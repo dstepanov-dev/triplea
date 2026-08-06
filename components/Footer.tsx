@@ -3,10 +3,18 @@
 import Logo from './ui/Logo';
 import { FOOTER_LINKS, SOCIAL } from '@/lib/data';
 
+/**
+ * Inline single-path glyphs drawn with currentColor. The brand SVGs in /public are
+ * full-colour marks whose glyph is a white shape on a solid field — any monochrome
+ * treatment of those erases the glyph and leaves a blank blob.
+ */
 const SOCIAL_ICON: Record<string, string> = {
-  'Facebook': '/img/Facebook_icon.svg',
-  'LinkedIn': '/img/linkedin-svgrepo-com.svg',
-  'Instagram': '/img/Instagram_logo.svg',
+  Facebook:
+    'M13.5 21.9v-8.4h2.8l.42-3.26H13.5V8.16c0-.94.26-1.58 1.61-1.58h1.72V3.66c-.3-.04-1.32-.13-2.51-.13-2.48 0-4.18 1.52-4.18 4.3v2.4H7.33v3.27h2.81v8.4h3.36z',
+  LinkedIn:
+    'M6.94 4.94a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0zM3.13 8.44h3.63V20H3.13V8.44zm5.82 0h3.48v1.58h.05c.48-.91 1.67-1.87 3.44-1.87 3.68 0 4.36 2.42 4.36 5.57V20h-3.63v-5.53c0-1.32-.02-3.02-1.84-3.02-1.84 0-2.13 1.44-2.13 2.93V20H8.95V8.44z',
+  Instagram:
+    'M12 2h.01c2.72 0 3.06.01 4.12.06 1.07.05 1.8.22 2.43.47.66.25 1.22.6 1.77 1.14.55.55.89 1.11 1.15 1.77.24.64.41 1.36.46 2.43.05 1.07.06 1.41.06 4.13s-.01 3.06-.06 4.13c-.05 1.07-.22 1.79-.46 2.43a4.9 4.9 0 0 1-1.15 1.77c-.55.55-1.11.89-1.77 1.15-.64.24-1.36.41-2.43.46-1.07.05-1.41.06-4.13.06s-3.06-.01-4.13-.06c-1.07-.05-1.79-.22-2.43-.46a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.24-.64-.41-1.36-.46-2.43C2.01 15.06 2 14.72 2 12s.01-3.06.06-4.13c.05-1.07.22-1.79.46-2.43.26-.66.6-1.22 1.15-1.77.55-.54 1.11-.89 1.77-1.14.64-.25 1.36-.42 2.43-.47C8.94 2.01 9.28 2 12 2zm0 1.8c-2.67 0-2.99.01-4.05.06-.98.05-1.51.21-1.86.35-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.35-.3.88-.35 1.86-.05 1.06-.06 1.38-.06 4.03s.01 2.97.06 4.03c.05.98.21 1.51.35 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.35.14.88.3 1.86.35 1.06.05 1.38.06 4.05.06s2.99-.01 4.05-.06c.98-.05 1.51-.21 1.86-.35.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.35.3-.88.35-1.86.05-1.06.06-1.38.06-4.03s-.01-2.97-.06-4.03c-.05-.98-.21-1.51-.35-1.86a3.1 3.1 0 0 0-.75-1.15 3.1 3.1 0 0 0-1.15-.75c-.35-.14-.88-.3-1.86-.35-1.06-.05-1.38-.06-4.05-.06zM12 6.87a5.13 5.13 0 1 1 0 10.26 5.13 5.13 0 0 1 0-10.26zm0 1.8a3.33 3.33 0 1 0 0 6.66 3.33 3.33 0 0 0 0-6.66zm5.34-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z',
 };
 
 type FooterProps = {
@@ -61,18 +69,16 @@ export default function Footer({ onContactClick }: FooterProps) {
                     rel="noreferrer"
                     aria-label={s.name}
                     title={s.name}
-                    className="group inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/[0.04] border border-white/10 hover:border-metal-champagne/40 hover:bg-metal/20 transition-all duration-300"
+                    className="group inline-flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-white/[0.04] border border-white/10 text-ink-muted hover:text-metal-champagne hover:border-metal-champagne/40 hover:bg-metal/20 transition-all duration-300"
                   >
-                    {/* These are full-colour brand marks whose glyph is white on a solid
-                        shape — flattening them to one colour erases the glyph, so desaturate
-                        instead and restore the brand colour on hover. */}
-                    <img
-                      src={SOCIAL_ICON[s.name]}
-                      alt=""
-                      className="h-[18px] w-[18px] sm:h-5 sm:w-5 [filter:grayscale(1)_brightness(1.35)_opacity(0.85)] group-hover:[filter:grayscale(0)_brightness(1.05)_opacity(1)] transition-all duration-300"
-                      loading="lazy"
-                      draggable={false}
-                    />
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      aria-hidden
+                      className="h-[18px] w-[18px] sm:h-5 sm:w-5 transition-transform duration-300 group-hover:scale-110"
+                    >
+                      <path d={SOCIAL_ICON[s.name]} />
+                    </svg>
                   </a>
                 </li>
               ))}
@@ -88,9 +94,9 @@ export default function Footer({ onContactClick }: FooterProps) {
             © {new Date().getFullYear()} TRIPLE A STUDIO. All rights reserved.
           </div>
           <div className="text-xs text-ink-dim flex items-center gap-4">
-            <a href="#" className="hover:text-ink-muted transition-colors">Privacy Policy</a>
+            <a href="/privacy-policy/" className="hover:text-ink-muted transition-colors">Privacy Policy</a>
             <span aria-hidden>·</span>
-            <a href="#" className="hover:text-ink-muted transition-colors">Terms</a>
+            <a href="/terms/" className="hover:text-ink-muted transition-colors">Terms</a>
           </div>
         </div>
       </div>
