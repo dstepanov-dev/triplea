@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from './ui/Logo';
-import { CONTACT_ANCHOR, NAV_LINKS } from '@/lib/data';
+import { NAV_LINKS } from '@/lib/data';
 
 type HeaderProps = {
   onContactClick: () => void;
@@ -69,18 +69,25 @@ export default function Header({ onContactClick }: HeaderProps) {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <a
-              href={CONTACT_ANCHOR}
-              className="btn-primary !py-2 !px-4 hidden xs:inline-flex"
+          <div className="flex items-center gap-2.5 shrink-0">
+            {/* Hidden while the mobile panel is open: on short landscape viewports the
+                panel's own Contact button is already on screen, and keeping both left
+                the pill crowding the close (X) control. */}
+            <button
+              type="button"
+              onClick={onContactClick}
+              className={[
+                'btn-primary !py-2 !px-4 whitespace-nowrap',
+                mobileOpen ? 'hidden lg:inline-flex' : 'hidden xs:inline-flex',
+              ].join(' ')}
             >
               <span>Contact Us</span>
               <ArrowIcon />
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 rounded-lg flex items-center justify-center bg-white/5 border border-white/10 text-ink"
+              className="lg:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 rounded-lg flex items-center justify-center bg-white/5 border border-white/10 text-ink"
               aria-label="Toggle navigation"
               aria-expanded={mobileOpen}
             >
@@ -109,7 +116,11 @@ export default function Header({ onContactClick }: HeaderProps) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -12, scale: 0.98 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="lg:hidden relative z-10 mt-2 header-solid rounded-2xl overflow-hidden max-h-[calc(100vh-6.5rem)] overflow-y-auto"
+                className="lg:hidden relative z-10 mt-2 header-solid rounded-2xl overflow-hidden max-h-[calc(100vh-6.5rem)] overflow-y-auto overscroll-contain"
+                /* `dvh` tracks the *visible* viewport, so the panel stays inside the
+                   screen when a mobile browser's address bar is expanded (landscape).
+                   The `vh` class above is the fallback where `dvh` is unsupported. */
+                style={{ maxHeight: 'calc(100dvh - 6.5rem)' }}
                 aria-label="Mobile navigation"
               >
                 {/* Champagne hairline along the top edge */}
@@ -152,7 +163,6 @@ export default function Header({ onContactClick }: HeaderProps) {
                         <span className="font-display text-base font-semibold tracking-wider-2 flex-1">
                           {link.label}
                         </span>
-                        <ChevronIcon />
                       </a>
                     </motion.li>
                   ))}
@@ -160,23 +170,16 @@ export default function Header({ onContactClick }: HeaderProps) {
 
                 <div className="px-3.5 pb-4 pt-1">
                   <span aria-hidden className="block h-px bg-white/[0.07] mb-4" />
-                  <a
-                    href={CONTACT_ANCHOR}
-                    onClick={() => setMobileOpen(false)}
-                    className="btn-primary w-full justify-center"
-                  >
-                    <span>Contact Us</span>
-                    <ArrowIcon />
-                  </a>
                   <button
                     type="button"
                     onClick={() => {
                       setMobileOpen(false);
                       onContactClick();
                     }}
-                    className="btn-ghost w-full justify-center mt-2.5"
+                    className="btn-primary w-full justify-center"
                   >
-                    Request a Quote
+                    <span>Contact Us</span>
+                    <ArrowIcon />
                   </button>
                 </div>
               </motion.nav>
@@ -192,21 +195,6 @@ function ArrowIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
       <path d="M3 7h8M7 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function ChevronIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      aria-hidden
-      className="flex-none text-ink-dim group-hover:text-metal-champagne transition-all duration-300 group-hover:translate-x-0.5"
-    >
-      <path d="M5 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

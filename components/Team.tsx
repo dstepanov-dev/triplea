@@ -31,7 +31,7 @@ export default function Team() {
                     <div className="absolute inset-0 bg-brand-gradient opacity-90" />
                     <div className="absolute inset-[1.5px] rounded-[14px] bg-base-900 flex items-center justify-center">
                       <span className="font-display text-sm sm:text-base font-bold text-gradient">
-                        {t.role.split(' ').map((w) => w[0]).join('').slice(0, 2)}
+                        {t.initials}
                       </span>
                     </div>
                   </div>

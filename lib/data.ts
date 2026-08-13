@@ -228,13 +228,18 @@ export const GENRES = [
   },
 ] as const;
 
+/**
+ * `initials` is authored rather than derived: taking the first letter of each word
+ * breaks on roles containing separators or short words ("UI / UX Designer" → "U/",
+ * "Producer & PM" → "P&").
+ */
 export const TEAM = [
-  { role: 'Art Director', bio: 'Guides the overall artistic vision — consistency, style, and quality across every asset.' },
-  { role: 'Lead 3D Artist', bio: 'Oversees 3D modeling, texturing, and rigging. Characters, props, environments — production-ready.' },
-  { role: 'Gameplay Programmer', bio: 'Implements core mechanics, AI systems, and interactive features for responsive gameplay.' },
-  { role: 'Concept Artist', bio: 'Develops initial sketches and environment concepts that define the visual style.' },
-  { role: 'Producer & PM', bio: 'Coordinates schedules, milestones, and communication — on time, on budget, every milestone.' },
-  { role: 'UI / UX Designer', bio: 'Designs intuitive interfaces and immersive experiences across all platforms.' },
+  { role: 'Art Director', initials: 'AD', bio: 'Guides the overall artistic vision — consistency, style, and quality across every asset.' },
+  { role: 'Lead 3D Artist', initials: '3D', bio: 'Oversees 3D modeling, texturing, and rigging. Characters, props, environments — production-ready.' },
+  { role: 'Gameplay Programmer', initials: 'GP', bio: 'Implements core mechanics, AI systems, and interactive features for responsive gameplay.' },
+  { role: 'Concept Artist', initials: 'CA', bio: 'Develops initial sketches and environment concepts that define the visual style.' },
+  { role: 'Producer & PM', initials: 'PM', bio: 'Coordinates schedules, milestones, and communication — on time, on budget, every milestone.' },
+  { role: 'UI / UX Designer', initials: 'UX', bio: 'Designs intuitive interfaces and immersive experiences across all platforms.' },
 ] as const;
 
 export const TESTIMONIALS = [
